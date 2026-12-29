@@ -13,6 +13,9 @@
 <div class="hint" id="hint"><b>EXPLORE THE WILD</b><p>WASD / arrow keys to drive<br>Space to brake · C to change camera<br>On mobile, use the on-screen controls</p><div class="meter"><i></i></div></div>
 <div class="bottom"><div class="vehicle-info panel"><div class="eyebrow">CURRENT VEHICLE</div><h2 id="vehicleName">Trail Hunter</h2><p id="vehicleDesc">Built for the roughest terrain. Engage 4×4 and explore.</p></div><div class="mapwrap"><div><div class="maplabel">TERRAIN RADAR</div><canvas id="minimap" width="184" height="184"></canvas></div></div><div class="controls"><div class="steer"><button class="pedal" data-key="left">◀</button><button class="pedal" data-key="right">▶</button></div><button class="pedal" data-key="brake">BRAKE</button><button class="pedal" data-key="forward">THROTTLE</button></div></div>
 </div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { EffectComposer } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js';
