@@ -37,6 +37,8 @@
 .gear-selector button.selected{background:var(--lime);color:#14200e}
 @media(max-width:650px){.steering-wheel{width:68px;height:68px;border-width:4px}.steering-wheel svg{width:51px;height:51px}.gear-selector button{width:30px;height:32px}.controls .pedal{width:55px;height:58px}.controls .pedal svg{width:20px;height:20px}}
 .controls .pedals{gap:10px}
+/* Hide the title and current-vehicle cards once active driving begins. */
+body.driving .brand,body.driving .vehicle-info{display:none!important}
 @media(max-width:650px){
  .top{top:max(9px,env(safe-area-inset-top));left:9px;right:9px}
  .bottom{left:9px;right:9px;bottom:94px}
@@ -155,7 +157,7 @@ vehicles.forEach((v,i)=>{let o=document.createElement('option');o.value=i;o.text
 const startScreen=document.querySelector('#start-screen'),rigScreen=document.querySelector('#rig-screen');
 document.querySelector('#start-button').addEventListener('click',()=>{startScreen.hidden=true;rigScreen.hidden=false});
 document.querySelector('#back-button').addEventListener('click',()=>{rigScreen.hidden=true;startScreen.hidden=false});
-document.querySelector('#drive-button').addEventListener('click',()=>{rigScreen.hidden=true;document.querySelector('#hud').classList.remove('game-hidden');document.querySelector('#hint').classList.remove('hide');setTimeout(()=>document.querySelector('#hint').classList.add('hide'),6500)});
+document.querySelector('#drive-button').addEventListener('click',()=>{rigScreen.hidden=true;document.body.classList.add('driving');document.querySelector('#hud').classList.remove('game-hidden');document.querySelector('#hint').classList.remove('hide');setTimeout(()=>document.querySelector('#hint').classList.add('hide'),6500)});
 document.querySelector('#vehicle').addEventListener('change',e=>{active=+e.target.value;buildCar(active);document.querySelector('#rig-name').textContent=vehicles[active][0];document.querySelector('#rig-desc').textContent=vehicles[active][1]});
 function terrainY(x,z){return heightAt(x,z)}
 let driveGear='D';function setGear(g){driveGear=g;document.querySelectorAll('[data-gear]').forEach(b=>b.classList.toggle('selected',b.dataset.gear===g));document.querySelector('#gear').textContent=g}
