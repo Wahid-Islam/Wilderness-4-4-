@@ -66,8 +66,7 @@ jobs:
               await page.selectOption('#vehicle', '11');
               if ((await page.locator('#rig-name').innerText()) !== 'Raptor X') throw new Error('Rig preview selection failed');
               await page.locator('#drive-button').click();
-              await page.waitForSelector('#vehicleName', { state: 'visible' });
-              if ((await page.locator('#vehicleName').innerText()) !== 'Raptor X') throw new Error('Current vehicle panel missing or incorrect');
+              if (await page.locator('.vehicle-info').isVisible()) throw new Error('Current vehicle card should be hidden while driving');
               const steerBox = await page.locator('.steer').boundingBox();
               const pedalsBox = await page.locator('.pedals').boundingBox();
               if (!(steerBox.x < pedalsBox.x)) throw new Error('Steering controls are not on the left of pedals');
@@ -89,7 +88,7 @@ jobs:
               await mobile.locator('#start-button').click();
               await mobile.locator('#vehicle').selectOption('3');
               await mobile.locator('#drive-button').click();
-              await mobile.waitForSelector('#vehicleName', { state: 'visible' });
+              if (await mobile.locator('.vehicle-info').isVisible()) throw new Error('Mobile current vehicle card should be hidden while driving');
               const mobileSteer = await mobile.locator('.steer').boundingBox();
               const mobilePedals = await mobile.locator('.pedals').boundingBox();
               if (!(mobileSteer.x < mobilePedals.x)) throw new Error('Mobile steering controls are not on the left');
