@@ -5,6 +5,44 @@
 <meta name="theme-color" content="#111914"><title>Wilderness 4×4 — Off-Road Simulator</title>
 <style>
 :root{color-scheme:dark;--lime:#c7f36b;--glass:rgba(12,19,16,.78)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111914;font-family:Inter,system-ui,Arial;color:#f3f5ed}canvas{display:block}#game{position:fixed;inset:0}#hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand,.panel,.stat{background:var(--glass);border:1px solid #ffffff20;backdrop-filter:blur(14px);border-radius:14px;box-shadow:0 10px 35px #0005}.brand{padding:12px 16px}.brand b{letter-spacing:.14em;font-size:12px;color:var(--lime)}.brand small{display:block;color:#aab6a9;font-size:10px;letter-spacing:.18em;margin-top:3px}.stats{display:flex;gap:8px}.stat{padding:10px 13px;min-width:76px;text-align:center}.stat strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}.stat span{font-size:9px;color:#aab6a9;letter-spacing:.13em}.bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;gap:14px}.panel{pointer-events:auto;padding:13px 15px}.vehicle-info{max-width:250px}.eyebrow{font-size:9px;color:var(--lime);letter-spacing:.18em}.vehicle-info h2{font-size:19px;margin:5px 0}.vehicle-info p{font-size:11px;color:#b7c1b4;margin:0;line-height:1.45}.controls{display:flex;gap:8px;align-items:end}.pedal{width:66px;height:66px;border-radius:50%;border:1px solid #ffffff45;background:#17231ddd;color:white;font-size:10px;font-weight:800;letter-spacing:.08em;touch-action:none}.pedal:active,.pedal.active{background:#b5e75c;color:#14200e}.steer{display:flex;gap:7px}.steer .pedal{width:54px;height:54px}.actions{position:absolute;top:95px;right:16px;display:flex;gap:7px;pointer-events:auto}.ui-btn,select{background:var(--glass);border:1px solid #ffffff2a;color:#fff;border-radius:10px;padding:10px 12px;font-size:11px}.garage{position:absolute;left:16px;top:95px;width:min(250px,calc(100vw - 32px));pointer-events:auto}.garage select{width:100%;margin-top:7px;background:#17231d}.garage label{font-size:9px;color:var(--lime);letter-spacing:.16em}.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;background:#101914c9;border:1px solid #ffffff20;border-radius:16px;padding:20px 24px;max-width:300px;transition:opacity .5s;pointer-events:none}.hint.hide{opacity:0}.hint b{color:var(--lime);letter-spacing:.14em;font-size:11px}.hint p{font-size:12px;color:#c0cabe;line-height:1.5}.meter{height:4px;background:#ffffff20;border-radius:8px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:var(--lime)}#minimap{width:92px;height:92px;border-radius:50%;border:1px solid #ffffff45;background:#17231d;overflow:hidden}.mapwrap{display:flex;gap:10px;align-items:center}.maplabel{font-size:9px;color:#aab6a9;letter-spacing:.14em}.mobile-note{display:none}@media(max-width:650px){.top{top:9px;left:9px;right:9px}.brand{padding:9px 11px}.stats{gap:4px}.stat{min-width:55px;padding:7px 8px}.stat strong{font-size:15px}.stat span{font-size:8px}.garage{top:75px;left:9px;width:175px}.actions{top:75px;right:9px}.actions .ui-btn{padding:8px;font-size:10px}.bottom{left:9px;right:9px;bottom:10px}.vehicle-info{max-width:155px;padding:10px}.vehicle-info h2{font-size:15px}.vehicle-info p{font-size:9px}.pedal{width:58px;height:58px}.steer .pedal{width:45px;height:45px}.controls{gap:5px}.mobile-note{display:block}.mapwrap{display:none}}
+ 
+/* Start flow and responsive driving controls */
+#hud.game-hidden{display:none}
+.start-screen{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,rgba(5,12,9,.72),rgba(5,12,9,.88));backdrop-filter:blur(7px)}
+.start-screen[hidden]{display:none}
+.start-card{width:min(520px,100%);padding:clamp(24px,5vw,42px);border:1px solid #d5f59b55;border-radius:24px;background:linear-gradient(145deg,rgba(24,39,29,.97),rgba(8,17,13,.98));box-shadow:0 24px 90px #000a;text-align:center}
+.start-kicker{color:var(--lime);font-size:10px;letter-spacing:.22em;font-weight:800}
+.start-card h1{margin:14px 0 10px;font-size:clamp(27px,7vw,46px);line-height:1.05;letter-spacing:.04em}
+.start-card h1 span{color:var(--lime)}
+.start-card>p{max-width:360px;margin:0 auto 26px;color:#bdc9bd;font-size:14px;line-height:1.6}
+.start-button{width:100%;min-height:54px;border:0;border-radius:13px;background:var(--lime);color:#15200f;font-size:15px;font-weight:900;letter-spacing:.16em;box-shadow:0 8px 30px #b9e86630}
+.start-button:active{transform:scale(.985)}
+.start-foot{margin-top:18px;color:#8f9d8f;font-size:9px;letter-spacing:.16em}
+.rig-card{max-width:440px}
+.rig-card .garage{position:static;width:100%;margin:24px 0 16px;text-align:left}
+.rig-card .garage select{min-height:48px;font-size:14px}
+.rig-preview{padding:14px 16px;margin:0 0 18px;border:1px solid #ffffff1c;border-radius:13px;background:#ffffff08;text-align:left}
+.rig-preview h2{margin:6px 0;font-size:20px}
+.rig-preview p{margin:0;color:#b7c1b4;font-size:12px}
+.back-button{margin-top:13px;border:0;background:transparent;color:#c0cabe;padding:10px 18px;font-weight:700;letter-spacing:.12em}
+.bottom{bottom:104px}
+.controls{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:5}
+.controls .steer,.controls .pedals{display:flex;gap:8px;align-items:center;pointer-events:auto}
+.controls .pedals{gap:10px}
+@media(max-width:650px){
+ .top{top:max(9px,env(safe-area-inset-top));left:9px;right:9px}
+ .bottom{left:9px;right:9px;bottom:94px}
+ .vehicle-info{max-width:min(190px,calc(100vw - 18px));padding:9px 11px}
+ .vehicle-info h2{font-size:15px}
+ .vehicle-info p{font-size:9px}
+ .mapwrap{display:none}
+ .controls{left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));align-items:end}
+ .controls .steer{gap:6px}
+ .controls .pedals{gap:6px}
+ .controls .pedal{width:54px;height:54px;font-size:9px}
+ .controls .steer .pedal{width:50px;height:50px;font-size:16px}
+ .actions{top:72px;right:9px}
+}
 </style>
 </head>
 <body><div id="startup-error" style="display:none;position:fixed;z-index:9999;left:12px;right:12px;top:50%;transform:translateY(-50%);padding:18px;background:#251714;color:#fff;border:1px solid #ff8b70;border-radius:14px;font:14px/1.5 system-ui;white-space:pre-wrap"><b style="color:#ffb29e">3D ENGINE FAILED TO START</b><div id="startup-error-text" style="margin-top:8px"></div><div style="margin-top:10px;font-size:12px;color:#ddd">Please send a screenshot of this message.</div></div><script>
@@ -15,11 +53,30 @@
  window.addEventListener('unhandledrejection',e=>show('Module error: '+(e.reason&&e.reason.message||e.reason||'Unknown rejection')));
  setTimeout(()=>{if(!document.querySelector('#game canvas'))show('The 3D renderer did not create a canvas. This usually means a Three.js module or WebGL startup failure.');},7000);
 })();
-</script><div id="game"></div><div id="hud">
+</script><div id="game"></div><div id="hud" class="game-hidden">
 <div class="top"><div class="brand"><b>WILDERNESS 4×4</b><small>OFF-ROAD EXPEDITION SIMULATOR</small></div><div class="stats"><div class="stat"><strong id="speed">000</strong><span>KM/H</span></div><div class="stat"><strong id="gear">N</strong><span>GEAR</span></div><div class="stat"><strong id="distance">0.0</strong><span>KM</span></div></div></div>
-<div class="garage panel"><label>SELECT YOUR RIG</label><select id="vehicle"></select></div><div class="actions"><button class="ui-btn" id="camera">CAMERA · C</button><button class="ui-btn" id="reset">RESET · R</button></div>
+<div class="actions"><button class="ui-btn" id="camera">CAMERA · C</button><button class="ui-btn" id="reset">RESET · R</button></div>
 <div class="hint" id="hint"><b>EXPLORE THE WILD</b><p>WASD / arrow keys to drive<br>Space to brake · C to change camera<br>On mobile, use the on-screen controls</p><div class="meter"><i></i></div></div>
-<div class="bottom"><div class="vehicle-info panel"><div class="eyebrow">CURRENT VEHICLE</div><h2 id="vehicleName">Trail Hunter</h2><p id="vehicleDesc">Built for the roughest terrain. Engage 4×4 and explore.</p></div><div class="mapwrap"><div><div class="maplabel">TERRAIN RADAR</div><canvas id="minimap" width="184" height="184"></canvas></div></div><div class="controls"><div class="steer"><button class="pedal" data-key="left">◀</button><button class="pedal" data-key="right">▶</button></div><button class="pedal" data-key="brake">BRAKE</button><button class="pedal" data-key="forward">THROTTLE</button></div></div>
+<div class="bottom"><div class="vehicle-info panel"><div class="eyebrow">CURRENT VEHICLE</div><h2 id="vehicleName">Trail Hunter</h2><p id="vehicleDesc">Built for the roughest terrain. Engage 4×4 and explore.</p></div><div class="mapwrap"><div><div class="maplabel">TERRAIN RADAR</div><canvas id="minimap" width="184" height="184"></canvas></div></div></div><div class="controls"><div class="steer"><button class="pedal" data-key="left" aria-label="Steer left">◀</button><button class="pedal" data-key="right" aria-label="Steer right">▶</button></div><div class="pedals"><button class="pedal" data-key="brake">BRAKE</button><button class="pedal" data-key="forward">THROTTLE</button></div></div>
+</div>
+<div class="start-screen" id="start-screen">
+  <div class="start-card">
+    <div class="start-kicker">OPEN WORLD 4×4 ADVENTURE</div>
+    <h1>WILDERNESS <span>4×4</span></h1>
+    <p>Explore rugged trails, climb mountains and take your rig beyond the road.</p>
+    <button class="start-button" id="start-button">START</button>
+    <div class="start-foot">DESKTOP + MOBILE · 12 OFF-ROAD VEHICLES</div>
+  </div>
+</div>
+<div class="start-screen" id="rig-screen" hidden>
+  <div class="start-card rig-card">
+    <div class="start-kicker">YOUR EXPEDITION BEGINS HERE</div>
+    <h1>SELECT YOUR RIG</h1>
+    <div class="garage panel"><label for="vehicle">CHOOSE YOUR 4×4</label><select id="vehicle"></select></div>
+    <div class="rig-preview"><div class="eyebrow">CURRENT SELECTION</div><h2 id="rig-name">Trail Hunter</h2><p id="rig-desc">Balanced 4×4 · All-round trail rig</p></div>
+    <button class="start-button" id="drive-button">DRIVE</button>
+    <button class="back-button" id="back-button">BACK</button>
+  </div>
 </div>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -78,6 +135,11 @@ const bumper=new THREE.Mesh(new THREE.BoxGeometry(2.35*scale,.22,.22),metal);bum
 const roof=new THREE.Mesh(new THREE.BoxGeometry(1.95*scale,.12,2.05*scale),metal);roof.position.set(0,2.28,-.25*scale);car.add(roof);
 car.position.set(0,heightAt(0,0),0);car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(car);document.querySelector('#vehicleName').textContent=name;document.querySelector('#vehicleDesc').textContent=desc;document.querySelector('#vehicle').value=idx;speed=0}
 vehicles.forEach((v,i)=>{let o=document.createElement('option');o.value=i;o.textContent=String(i+1).padStart(2,'0')+'  /  '+v[0];document.querySelector('#vehicle').append(o)});buildCar(0);
+const startScreen=document.querySelector('#start-screen'),rigScreen=document.querySelector('#rig-screen');
+document.querySelector('#start-button').addEventListener('click',()=>{startScreen.hidden=true;rigScreen.hidden=false});
+document.querySelector('#back-button').addEventListener('click',()=>{rigScreen.hidden=true;startScreen.hidden=false});
+document.querySelector('#drive-button').addEventListener('click',()=>{rigScreen.hidden=true;document.querySelector('#hud').classList.remove('game-hidden');document.querySelector('#hint').classList.remove('hide');setTimeout(()=>document.querySelector('#hint').classList.add('hide'),6500)});
+document.querySelector('#vehicle').addEventListener('change',e=>{active=+e.target.value;buildCar(active);document.querySelector('#rig-name').textContent=vehicles[active][0];document.querySelector('#rig-desc').textContent=vehicles[active][1]});
 function terrainY(x,z){return heightAt(x,z)}
 function setKey(k,v){keys[k]=v}
 addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='w'||k==='arrowup')setKey('forward',true);if(k==='s'||k==='arrowdown'||k===' ')setKey('brake',true);if(k==='a'||k==='arrowleft')setKey('left',true);if(k==='d'||k==='arrowright')setKey('right',true);if(k==='c')cycleCamera();if(k==='r')resetCar()});
