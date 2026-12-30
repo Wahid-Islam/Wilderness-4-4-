@@ -121,6 +121,7 @@ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float
 rockMat.map=rockMaps.color;rockMat.roughnessMap=rockMaps.rough;rockMat.bumpMap=rockMaps.bump;rockMat.bumpScale=.22;
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-5;ground.receiveShadow=true;scene.add(ground);
 // Scenic rocks, pines and distant ridges
+const obstacles=[];
 for(let i=0;i<230;i++){let x=(Math.random()-.5)*350,z=(Math.random()-.5)*350;if(Math.abs(x)<12&&Math.abs(z)<12)continue;let y=heightAt(x,z),s=.5+Math.random()*2.8;let rock=new THREE.Mesh(new THREE.DodecahedronGeometry(s,0),Math.random()>.45?rockMat:darkRock);rock.position.set(x,y+s*.3,z);rock.rotation.set(Math.random(),Math.random()*3,Math.random());rock.scale.y=.5+Math.random()*.7;rock.castShadow=true;rock.receiveShadow=true;scene.add(rock);registerObstacle(x,z,s*1.05,'rock')}
 // Diverse woodland with pine tiers, branching hardwoods and blossom canopies.
 const branchMat=mat(0x59432d),barkLight=mat(0x765638),canopyMats=[mat(0x294b32),mat(0x3c6038),mat(0x587542),mat(0x71834a)],blossomMats=[mat(0xf1c5d0),mat(0xffe7dc),mat(0xe8a9bc)],flowerMats=[mat(0xffd45e),mat(0xf2e8d5),mat(0xd98bb8),mat(0x9fb9e8)];
@@ -137,7 +138,7 @@ for(let i=0;i<trailPts.length;i++){const p=trailPts[i],t=trailCurve.getTangentAt
 roadGeo.setAttribute('position',new THREE.Float32BufferAttribute(roadVerts,3));roadGeo.setAttribute('uv',new THREE.Float32BufferAttribute(roadUv,2));roadGeo.setIndex(roadIdx);roadGeo.computeVertexNormals();
 const trail=new THREE.Mesh(roadGeo,new THREE.MeshStandardMaterial({color:0x82745a,roughness:1,side:THREE.DoubleSide}));trail.receiveShadow=true;scene.add(trail);
 for(const sign of [-1,1]){const pts=trailPts.map((p,i)=>{const t=trailCurve.getTangentAt(i/(trailPts.length-1));return new THREE.Vector3(p.x-t.z*sign*6.5,p.y+.08,p.z+t.x*sign*6.5)});scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),420,.34,6,false),mat(0x625b43)))}
-const obstacles=[];const potholes=[];
+const potholes=[];
 function registerObstacle(x,z,r,type='solid'){obstacles.push({x,z,r,type})}
 function addBoulder(p,r){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,1),rockMat);m.position.set(p.x,heightAt(p.x,p.z)+r*.55,p.z);m.scale.set(1.15,.78,.95);m.castShadow=true;m.receiveShadow=true;scene.add(m);registerObstacle(p.x,p.z,r*1.05,'rock')}
 function addLog(p,len){const g=new THREE.Group(),log=new THREE.Mesh(new THREE.CylinderGeometry(.38,.48,len,10),trunkMat);log.rotation.z=Math.PI/2;log.castShadow=true;g.add(log);g.position.set(p.x,heightAt(p.x,p.z)+.45,p.z);g.rotation.y=Math.random()*.35;scene.add(g);registerObstacle(p.x,p.z,len*.43,'log')}
