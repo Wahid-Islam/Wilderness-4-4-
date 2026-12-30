@@ -133,7 +133,8 @@ for(let i=0;i<trailPts.length;i++){const p=trailPts[i],t=trailCurve.getTangentAt
 roadGeo.setAttribute('position',new THREE.Float32BufferAttribute(roadVerts,3));roadGeo.setAttribute('uv',new THREE.Float32BufferAttribute(roadUv,2));roadGeo.setIndex(roadIdx);roadGeo.computeVertexNormals();
 const trail=new THREE.Mesh(roadGeo,new THREE.MeshStandardMaterial({color:0x82745a,roughness:1,side:THREE.DoubleSide}));trail.receiveShadow=true;scene.add(trail);
 for(const sign of [-1,1]){const pts=trailPts.map((p,i)=>{const t=trailCurve.getTangentAt(i/(trailPts.length-1));return new THREE.Vector3(p.x-t.z*sign*6.5,p.y+.08,p.z+t.x*sign*6.5)});scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),420,.34,6,false),mat(0x625b43)))}
-const obstacles=[];const potholes=[];\nfunction registerObstacle(x,z,r,type='solid'){obstacles.push({x,z,r,type})}
+const obstacles=[];const potholes=[];
+function registerObstacle(x,z,r,type='solid'){obstacles.push({x,z,r,type})}
 function addBoulder(p,r){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,1),rockMat);m.position.set(p.x,heightAt(p.x,p.z)+r*.55,p.z);m.scale.set(1.15,.78,.95);m.castShadow=true;m.receiveShadow=true;scene.add(m);registerObstacle(p.x,p.z,r*1.05,'rock')}
 function addLog(p,len){const g=new THREE.Group(),log=new THREE.Mesh(new THREE.CylinderGeometry(.38,.48,len,10),trunkMat);log.rotation.z=Math.PI/2;log.castShadow=true;g.add(log);g.position.set(p.x,heightAt(p.x,p.z)+.45,p.z);g.rotation.y=Math.random()*.35;scene.add(g);registerObstacle(p.x,p.z,len*.43,'log')}
 [13,23,34,45,57,68].forEach((n,i)=>{const p=trailPts[n],t=trailCurve.getTangentAt(n/(trailPts.length-1)),side=new THREE.Vector3(-t.z,0,t.x).normalize(),off=i%2?2.2:-2.1,q=new THREE.Vector3(p.x+side.x*off,0,p.z+side.z*off);i===1||i===4?addLog(q,5.4):addBoulder(q,1.1+(i%3)*.35)});
