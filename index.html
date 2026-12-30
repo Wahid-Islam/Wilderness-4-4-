@@ -98,6 +98,10 @@ import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
 import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js';
 import { Reflector } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/objects/Reflector.js';
+const startScreen=document.querySelector('#start-screen'),rigScreen=document.querySelector('#rig-screen');
+document.querySelector('#start-button').addEventListener('click',()=>{startScreen.hidden=true;rigScreen.hidden=false});
+document.querySelector('#back-button').addEventListener('click',()=>{rigScreen.hidden=true;startScreen.hidden=false});
+document.querySelector('#drive-button').addEventListener('click',()=>{rigScreen.hidden=true;document.body.classList.add('driving');document.querySelector('#hud').classList.remove('game-hidden');document.querySelector('#hint').classList.remove('hide');setTimeout(()=>document.querySelector('#hint').classList.add('hide'),6500)});
 const mount=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0xb9d0c9);scene.fog=new THREE.FogExp2(0xb9d0c9,.0025);
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1900);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.42;mount.appendChild(renderer.domElement);
 // Cinematic post-processing: HDR bloom followed by a subtle filmic grade.
@@ -179,10 +183,6 @@ const bumper=new THREE.Mesh(new THREE.BoxGeometry(2.35*scale,.22,.22),metal);bum
 const roof=new THREE.Mesh(new THREE.BoxGeometry(1.95*scale,.12,2.05*scale),metal);roof.position.set(0,2.28,-.25*scale);car.add(roof);
 car.position.set(0,heightAt(0,0),0);car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(car);document.querySelector('#vehicleName').textContent=name;document.querySelector('#vehicleDesc').textContent=desc;document.querySelector('#vehicle').value=idx;speed=0}
 vehicles.forEach((v,i)=>{let o=document.createElement('option');o.value=i;o.textContent=String(i+1).padStart(2,'0')+'  /  '+v[0];document.querySelector('#vehicle').append(o)});buildCar(0);
-const startScreen=document.querySelector('#start-screen'),rigScreen=document.querySelector('#rig-screen');
-document.querySelector('#start-button').addEventListener('click',()=>{startScreen.hidden=true;rigScreen.hidden=false});
-document.querySelector('#back-button').addEventListener('click',()=>{rigScreen.hidden=true;startScreen.hidden=false});
-document.querySelector('#drive-button').addEventListener('click',()=>{rigScreen.hidden=true;document.body.classList.add('driving');document.querySelector('#hud').classList.remove('game-hidden');document.querySelector('#hint').classList.remove('hide');setTimeout(()=>document.querySelector('#hint').classList.add('hide'),6500)});
 document.querySelector('#vehicle').addEventListener('change',e=>{active=+e.target.value;buildCar(active);document.querySelector('#rig-name').textContent=vehicles[active][0];document.querySelector('#rig-desc').textContent=vehicles[active][1]});
 function terrainY(x,z){return heightAt(x,z)}
 let driveGear='D',suspensionKick=0;function setGear(g){driveGear=g;document.querySelectorAll('[data-gear]').forEach(b=>b.classList.toggle('selected',b.dataset.gear===g));document.querySelector('#gear').textContent=g}
